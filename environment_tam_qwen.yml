@@ -1,0 +1,48 @@
+name: tam-qwen
+# ============================================================================
+# Optional secondary env -- only needed if you want to run the ORIGINAL TAM
+# pipeline on Qwen2-VL or InternVL3 (i.e. tam/demo.py and tam/eval.py).
+#
+# This is a SEPARATE env from `cogact` because:
+#   - `tam/requirements.txt` pins transformers==4.52.1 (Qwen2-VL support)
+#   - MoLe-VLA / CogACT requires transformers==4.40.1 (older API)
+#   - These two version ranges are incompatible.
+#
+# If you only want to visualise MoLe-VLA (tam/demo_mole_vla.py), you do
+# NOT need this env -- the main `cogact` env already covers everything.
+#
+# Usage:
+#     conda env create -f environment_tam_qwen.yml
+#     conda activate tam-qwen
+#     # (optional) sudo apt-get install -y texlive-xetex   # for tam/tam.py LaTeX rendering
+#     python tam/demo.py
+# ============================================================================
+
+channels:
+  - defaults
+  - conda-forge
+
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      # ---------- core PyTorch (CPU-or-GPU; pick wheel that matches host)
+      - "torch>=2.1.0"
+      - "torchvision"
+      # ---------- HF stack for Qwen2-VL / InternVL3
+      - "transformers==4.52.1"   # Qwen2-VL needs >=4.45 ideally
+      - "tokenizers"
+      - "accelerate"
+      - "huggingface-hub"
+      - "qwen-vl-utils"          # optional helpers; safe to skip if missing
+      # ---------- TAM core deps
+      - "numpy<2"
+      - "scipy"
+      - "matplotlib"
+      - "opencv-python"
+      - "pillow"
+      - "pymupdf"                # for LaTeX -> PDF -> JPG rendering
+      - "nltk"
+      - "rouge"
+      - "tqdm"
+      - "ipdb"

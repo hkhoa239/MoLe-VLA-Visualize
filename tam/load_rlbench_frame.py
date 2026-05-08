@@ -30,8 +30,15 @@ from __future__ import annotations
 
 import argparse
 import io
+import os
 from pathlib import Path
 from typing import Generator, Optional, Tuple
+
+# Silence TensorFlow startup warnings (cuDNN/cuFFT/cuBLAS double-register,
+# oneDNN, TensorRT not-found, etc.) -- they are harmless when we only use
+# TF to parse a TFRecord on CPU.
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
+os.environ.setdefault("TF_ENABLE_ONEDNN_OPTS", "0")
 
 from PIL import Image
 

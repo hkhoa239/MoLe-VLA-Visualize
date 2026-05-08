@@ -2,11 +2,9 @@
 action_model.py
 
 """
-import sys
-sys.path.append('/home/cx/4dvla_cx/4D_VLA')
-from CogACT.action_model.models import DiT
-from CogACT.action_model.gaussian_diffusion import get_named_beta_schedule, LossType, ModelMeanType, ModelVarType
-from CogACT.action_model.respace import SpacedDiffusion, space_timesteps
+from .models import DiT
+from .gaussian_diffusion import get_named_beta_schedule, LossType, ModelMeanType, ModelVarType
+from .respace import SpacedDiffusion, space_timesteps
 import torch
 from torch import nn
 
